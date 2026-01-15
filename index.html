@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legends of Runeterra - Card Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1>⚔️ Legends of Runeterra</h1>
+                <div id="userInfo" class="user-info"></div>
+            </div>
+            <div class="header-right">
+                <button id="resetBtn" class="btn-reset">🔄 Game Mới</button>
+                <button id="logoutBtn" class="btn-logout">🚪 Đăng xuất</button>
+            </div>
+        </header>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <!-- AI Area -->
+            <div class="player-area ai-area">
+                <div class="player-info">
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-label">🤖 AI</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">❤️</span>
+                            <span id="aiHealth" class="stat-value">20</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">💎</span>
+                            <span id="aiMana" class="stat-value">1/1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">🃏</span>
+                            <span id="aiDeckCount" class="stat-value">30</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Hand (hidden cards) -->
+                <div id="aiHand" class="hand ai-hand"></div>
+                
+                <!-- AI Board -->
+                <div id="aiBoard" class="board"></div>
+            </div>
+
+            <!-- Battle Field Separator -->
+            <div class="battlefield-separator">
+                <div id="turnIndicator" class="turn-indicator">🎯 Lượt của bạn</div>
+                <button id="endTurnBtn" class="btn-end-turn">Kết thúc lượt ▶️</button>
+            </div>
+
+            <!-- Player Area -->
+            <div class="player-area player-area-bottom">
+                <!-- Player Board -->
+                <div id="playerBoard" class="board"></div>
+                
+                <!-- Player Hand -->
+                <div id="playerHand" class="hand player-hand"></div>
+                
+                <div class="player-info">
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-label">👤 Người chơi</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">❤️</span>
+                            <span id="playerHealth" class="stat-value">20</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">💎</span>
+                            <span id="playerMana" class="stat-value">1/1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">🃏</span>
+                            <span id="playerDeckCount" class="stat-value">30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Log -->
+        <div class="game-log">
+            <div id="logMessages" class="log-messages"></div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="gameOverTitle"></h2>
+            <p id="gameOverMessage"></p>
+            <button id="playAgainBtn" class="btn-primary">Chơi lại</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
