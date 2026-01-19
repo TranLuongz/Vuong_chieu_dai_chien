@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vương Triều Đại Việt - Sàn Đấu</title>
+    <link rel="stylesheet" href="css/arena.css">
+</head>
+<body class="arena-body">
+    <div class="arena-background" aria-hidden="true"></div>
+
+    <div id="arenaStage" class="arena-stage" aria-live="polite">
+        <div id="enemyHand" class="hand enemy-hand" aria-label="Bài của máy"></div>
+        <div id="playerHand" class="hand player-hand" aria-label="Bài của bạn"></div>
+
+        <div class="hud">
+            <div class="top-hud">
+                <div class="nameplate opponent">
+                    <div class="name">Dương Thế Anh_1412</div>
+                    <div class="hp">Máu: 500</div>
+                </div>
+                <button class="settings-btn" type="button" aria-label="Mở cài đặt" onclick="openSettings()">
+                    <img src="asset/images/nutcaidat.webp" alt="Cài đặt" loading="lazy">
+                </button>
+            </div>
+
+            <div class="left-ui">
+                <div class="player-deck" aria-label="Bộ bài của bạn">
+                    <div class="deck-count" aria-label="Số lá bài còn lại">
+                        <img src="asset/images/sola.webp" alt="Số lá">
+                        <span class="deck-counter"></span>
+                    </div>
+                    <div id="playerDeck" class="deck-stack"></div>
+                    <button class="draw-btn" type="button">
+                        <img src="asset/images/rutbai.webp" alt="Rút bài">
+                        <span>Rút bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-ui">
+                <button class="timer-btn" type="button" aria-label="Thời gian lượt chơi">
+                    <img src="asset/images/thoigian.webp" alt="Thời gian">
+                    <span class="timer-text">45 s</span>
+                </button>
+                <button class="attack-btn" type="button">
+                    <img src="asset/images/danhngay.webp" alt="Đánh ngay">
+                </button>
+            </div>
+
+            <div class="bottom-hud">
+                <div class="nameplate player">
+                    <div class="name">Hà Kiều My_19dh1</div>
+                    <div class="hp">Máu: 500</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="coinOverlay" class="coin-overlay active" aria-live="polite">
+        <div class="coin-backdrop"></div>
+        <div class="coin-wrapper">
+            <div id="coin" class="coin spinning" role="img" aria-label="Đang tung đồng xu">
+                <div class="coin-face coin-viet">
+                    <img src="asset/images/xuviet-new.webp" alt="Phe Việt">
+                </div>
+                <div class="coin-face coin-dich">
+                    <img src="asset/images/xudich-new.webp" alt="Phe địch">
+                </div>
+            </div>
+            <div id="coinLabel" class="coin-label">Đang chọn phe...</div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel hidden">
+        <div class="settings-content">
+            <div class="settings-option">
+                <img src="asset/images/iconamthanh.webp" alt="Âm thanh" class="settings-icon">
+                <span class="settings-label">ÂM THANH</span>
+                <button class="settings-toggle" onclick="toggleSound()" aria-label="Bật/Tắt âm thanh">
+                    <span class="toggle-indicator active" id="soundToggle"></span>
+                </button>
+            </div>
+            <div class="settings-option">
+                <img src="asset/images/iconamluong.webp" alt="Âm lượng" class="settings-icon">
+                <span class="settings-label">NHẠC NỀN</span>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50" onchange="changeVolume(this.value)" oninput="changeVolume(this.value)">
+            </div>
+            <button class="settings-exit-btn" onclick="showExitConfirm()">
+                <img src="asset/images/buttonxacnhan.webp" alt="Thoát">
+                <span>Thoát</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="asset/music/mainsound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Exit Confirmation Modal -->
+    <div id="exitModal" class="exit-modal hidden">
+        <div class="exit-backdrop"></div>
+        <div class="exit-dialog">
+            <div class="exit-message">Bạn có muốn thoát không?</div>
+            <div class="exit-buttons">
+                <button class="exit-confirm-btn" onclick="confirmExit()">
+                    <img src="asset/images/buttonxacnhan.webp" alt="Yes">
+                    <span>Yes</span>
+                </button>
+                <button class="exit-cancel-btn" onclick="cancelExit()">
+                    <img src="asset/images/buttonxacnhan.webp" alt="No">
+                    <span>No</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/arena.js"></script>
+    
+</body>
+</html>

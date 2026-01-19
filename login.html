@@ -4,105 +4,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vương Triều Đại Việt</title>
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body class="login-body">
     <div class="login-container">
-        <!-- Ancient Vietnamese Background -->
-        <div class="background-scene">
-            <div class="mountain"></div>
-            <div class="water">
-                <div class="boat boat-1"></div>
-                <div class="boat boat-2"></div>
-                <div class="boat boat-3"></div>
-            </div>
-            <div class="pagoda"></div>
-            <div class="moon"></div>
-        </div>
+        <!-- Background Image -->
+        <div class="background-image"></div>
 
         <!-- Login Content -->
         <div class="login-content">
-            <!-- Title -->
-            <div class="game-title">
-                <div class="title-glow">VƯƠNG TRIỀU</div>
-                <div class="title-main">ĐẠI VIỆT</div>
+            <!-- Logo -->
+            <div class="game-logo">
+                <img src="asset/images/Logo Game.webp" alt="Game Logo">
             </div>
 
-            <!-- Login Form Container -->
-            <div class="login-forms-container">
-                <!-- Login Form -->
-                <div id="loginForm" class="auth-form-wrapper active">
-                    <div class="ribbon-button">
-                        <div class="ribbon-inner">
-                            <h2>ĐĂNG NHẬP</h2>
-                        </div>
+            <!-- Menu Buttons -->
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showLoginForm()">
+                    <img src="asset/images/button.webp" alt="Login">
+                        <span class="btn-text">ĐĂNG NHẬP</span>
+                    </button>
+                <button class="menu-btn" onclick="showRegisterForm()">
+                    <img src="asset/images/button.webp" alt="Register">
+                    <span class="btn-text">TẠO TÀI KHOẢN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Forms Container (Hidden by default) -->
+        <div class="login-forms-container hidden">
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form-wrapper login-form active">
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">Email, SĐT</label>
+                        <input type="text" id="loginUsername">
                     </div>
-
-                    <form id="loginFormElement" class="auth-form">
-                        <div class="form-group">
-                            <label for="loginUsername">Tài khoản</label>
-                            <input type="text" id="loginUsername" required placeholder="Nhập tài khoản...">
-                        </div>
-                        <div class="form-group">
-                            <label for="loginPassword">Mật khẩu</label>
-                            <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu...">
-                        </div>
-                        <div class="form-group checkbox-group">
-                            <label>
-                                <input type="checkbox" id="rememberMe">
-                                <span>Lưu đăng nhập (7 ngày)</span>
-                            </label>
-                        </div>
-                        <div id="loginError" class="error-message"></div>
-                        <button type="submit" class="btn-submit">Vào trò chơi</button>
-                    </form>
-
-                    <div class="form-switch">
-                        <p>Chưa có tài khoản? 
-                            <a href="#" id="showRegister" class="switch-link">Tạo tài khoản</a>
-                        </p>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <input type="password" id="loginPassword">
                     </div>
-                </div>
-
-                <!-- Register Form -->
-                <div id="registerForm" class="auth-form-wrapper">
-                    <div class="ribbon-button">
-                        <div class="ribbon-inner">
-                            <h2>TẠO TÀI KHOẢN</h2>
-                        </div>
-                    </div>
-
-                    <form id="registerFormElement" class="auth-form">
-                        <div class="form-group">
-                            <label for="registerUsername">Tài khoản</label>
-                            <input type="text" id="registerUsername" required placeholder="Tối thiểu 4 ký tự...">
-                            <small>Chỉ chữ, số và dấu gạch dưới</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="registerPassword">Mật khẩu</label>
-                            <input type="password" id="registerPassword" required placeholder="Tối thiểu 6 ký tự...">
-                        </div>
-                        <div class="form-group">
-                            <label for="registerPasswordConfirm">Xác nhận mật khẩu</label>
-                            <input type="password" id="registerPasswordConfirm" required placeholder="Nhập lại mật khẩu...">
-                        </div>
-                        <div id="registerError" class="error-message"></div>
-                        <div id="registerSuccess" class="success-message"></div>
-                        <button type="submit" class="btn-submit">Tạo tài khoản</button>
-                    </form>
-
-                    <div class="form-switch">
-                        <p>Đã có tài khoản? 
-                            <a href="#" id="showLogin" class="switch-link">Đăng nhập</a>
-                        </p>
+                    
+                    <div id="loginError" class="error-message"></div>
+                    <button type="submit" class="btn-submit">Xác Nhận</button>
+                </form>
+                
+                <div class="social-login">
+                    <p class="social-login-text">Đăng nhập bằng</p>
+                    <div class="social-buttons">
+                        <button class="social-btn social-btn-google" type="button"></button>
+                        <button class="social-btn social-btn-facebook" type="button"></button>
                     </div>
                 </div>
             </div>
 
-            <!-- Demo Info -->
-            <div class="demo-credentials">
-                <p>🎮 Demo: <code>admin</code> / <code>123456</code> hoặc <code>player1</code> / <code>123456</code></p>
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form-wrapper register-form">
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerUsername">Tên Nhân Vật</label>
+                        <input type="text" id="registerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email, SĐT</label>
+                        <input type="text" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mật Khẩu</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div id="registerError" class="error-message"></div>
+                    <div id="registerSuccess" class="success-message"></div>
+                    <button type="submit" class="btn-submit">Tạo tài khoản</button>
+                </form>
+                
+                <div class="social-login-resgister">
+                    <p class="social-login-text">Đăng nhập bằng</p>
+                    <div class="social-buttons">
+                        <button class="social-btn social-btn-google" type="button"></button>
+                        <button class="social-btn social-btn-facebook" type="button"></button>
+                    </div>
+                </div>
+                
+                <div class="form-switch">
+                    <p>Đã có tài khoản? 
+                        <a href="#" id="showLogin" class="switch-link">Đăng nhập</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>

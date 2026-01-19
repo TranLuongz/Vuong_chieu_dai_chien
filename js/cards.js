@@ -207,8 +207,3 @@ function shuffleDeck(deck) {
     }
     return shuffled;
 }
-
-// Tìm card theo ID
-function getCardById(id) {
-    return CARD_POOL.find(card => card.id === id);
-}

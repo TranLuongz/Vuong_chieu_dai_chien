@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vương Triều Đại Việt - Menu Chính</title>
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+
+<body class="menu-body">
+    <div class="menu-container">
+        <!-- Background Image -->
+        <div class="background-image"></div>
+
+        <!-- Menu Content -->
+        <div class="menu-content">
+            <!-- Top Left: Character Name -->
+            <div class="character-info">
+                <div class="character-banner">
+                    <span id="characterName" class="character-name">Player Name</span>
+                </div>
+            </div>
+
+            <!-- Center: Logo and Main Buttons -->
+            <div class="menu-center">
+                <!-- Game Logo -->
+                <div class="game-logo">
+                    <img src="asset/images/Logo Game.webp" alt="Game Logo">
+                </div>
+
+                <!-- Main Buttons -->
+                <div class="main-buttons">
+                    <button class="menu-button mode-button" onclick="selectGameMode()">
+                        <img src="asset/images/button.webp" alt="Button">
+                        <span class="btn-text">CHỌN CHẾ ĐỘ CHƠI</span>
+                    </button>
+                    <button class="menu-button guide-button" onclick="showGuide()">
+                        <img src="asset/images/button.webp" alt="Button">
+                        <span class="btn-text">HƯỚNG DẪN CHƠI</span>
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn settings-btn" onclick="openSettings()">
+                        <img src="asset/images/nutcaidat.webp" alt="Settings">
+                    </button>
+                    <button class="action-btn share-btn" onclick="shareGame()">
+                        <img src="asset/images/nutchiase.webp" alt="Share">
+                    </button>
+                    <button class="action-btn page-btn" onclick="goToPage()">
+                        <img src="asset/images/nutduongdan.webp" alt="Page">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom: Action Buttons -->
+
+        </div>
+    </div>
+
+    <script src="js/menu.js"></script>
+
+    <!-- Guide Modal -->
+    <div id="guideModal" class="guide-modal hidden" aria-hidden="true" role="dialog" aria-label="Hướng dẫn chơi">
+        <div class="guide-overlay" onclick="closeGuide()"></div>
+        <div class="guide-dialog" role="document">
+            <button class="guide-title-btn" onclick="closeGuide()">
+                <img src="asset/images/button.webp" alt="Đóng hướng dẫn">
+                <span>HƯỚNG DẪN CHƠI</span>
+            </button>
+            <div class="guide-content">
+                <div class="guide-columns">
+                    <div class="guide-col">
+                        <h3>1. CHUẨN BỊ</h3>
+                        <p>Chọn 1 trong 2 chế độ PVP hoặc PVE:</p>
+                        <p><strong>PVP:</strong> Đối kháng với người chơi online khác, ngẫu nhiên phe</p>
+                        <p><strong>PVE:</strong> Đánh với máy, có thể chọn phe Việt hoặc phe địch</p>
+
+                        <h3>2. MỤC TIÊU</h3>
+                        <p>Hạ gục đối phương đến khi đối phương hết máu. Mỗi bên có 500 máu.</p>
+
+                        <h3>3. HỆ THỐNG LƯỢT</h3>
+                        <p>Sau khi ghép trận thành công, game sẽ tung đồng xu ngẫu nhiên để chia phe cho người chơi. Bên
+                            phe Việt Nam người chơi sẽ được sử dụng toàn bộ các lá bài hệ Việt Nam, và bên địch được sử
+                            dụng toàn bộ lá bài hệ đối lập.</p>
+                        <p>Ngay sau khi chọn phe, mỗi bên sẽ được chia sẵn 3 lá bất kì của phe đó, sau đó rút thêm 1 lá
+                            và chọn 1 lá để đánh. Từ những lượt sau, mỗi bên cũng sẽ rút 1 lá mỗi vòng.</p>
+                    </div>
+                    <div class="guide-col">
+                        <p>Lá bài hỗ trợ sẽ được sử dụng đi kèm cùng với 1 lá bài khác.</p>
+                        <p>Mỗi bên có 45s để rút bài và chọn 1 lá để ra trận. Hết 45s hoặc 2 bên đều bấm nút đánh thì
+                            trận chiến sẽ diễn ra cùng lúc. Nếu một người đánh trước, bài sẽ không được lật, nếu đối
+                            phương hay bản thân có đánh 2 lá bài (gồm lá chính và lá hỗ trợ) cũng không bị lộ, bài chỉ
+                            lật khi cả hai đã đánh lá bài mình muốn để đảm bảo tính công bằng. Mỗi lá bài chỉ được sử
+                            dụng 1 lần.</p>
+                        <p>Nếu hết bài mà chưa có ai hết máu thì sẽ so bên nào còn nhiều máu hơn sẽ thắng.</p>
+
+                        <h3>4. CƠ CHẾ TẤN CÔNG</h3>
+                        <p>ATK (Công) - DEF (Thủ) = X (Sát thương)</p>
+                        <p>⇒ X là sát thương sẽ trừ vào máu của đối phương.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel hidden">
+        <div class="settings-content">
+            <div class="settings-option">
+                <img src="asset/images/iconamthanh.webp" alt="Âm thanh" class="settings-icon">
+                <span class="settings-label">ÂM THANH</span>
+                <button class="settings-toggle" onclick="toggleSound()" aria-label="Bật/Tắt âm thanh">
+                    <span class="toggle-indicator active" id="soundToggle"></span>
+                </button>
+            </div>
+            <div class="settings-option">
+                <img src="asset/images/iconamluong.webp" alt="Âm lượng" class="settings-icon">
+                <span class="settings-label">NHẠC NỀN</span>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50" onchange="changeVolume(this.value)" oninput="changeVolume(this.value)">
+            </div>
+            <button class="settings-exit-btn" onclick="showExitConfirm()">
+                <img src="asset/images/buttonxacnhan.webp" alt="Thoát">
+                <span>Thoát</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Mode Selection Modal -->
+    <div id="gameModeModal" class="gamemode-modal hidden" aria-hidden="true" role="dialog" aria-label="Chọn chế độ chơi">
+        <div class="gamemode-overlay" onclick="closeGameMode()"></div>
+        <div class="gamemode-dialog" role="document">
+            <div class="gamemode-buttons">
+                <button class="gamemode-btn pvp-btn" onclick="selectMode('pvp')">
+                    <img src="asset/images/buttonxacnhan.webp" alt="">
+                    <span>PVP</span>
+                </button>
+                <button class="gamemode-btn pve-btn" onclick="selectMode('pve')">
+                    <img src="asset/images/buttonxacnhan.webp" alt="">
+                    <span>PVE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop preload="auto" muted autoplay>
+        <source src="asset/music/mainsound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Exit Confirmation Modal -->
+    <div id="exitModal" class="exit-modal hidden">
+        <div class="exit-backdrop"></div>
+        <div class="exit-dialog">
+            <div class="exit-message">Bạn có muốn thoát không?</div>
+            <div class="exit-buttons">
+                <button class="exit-confirm-btn" onclick="confirmExit()">
+                    <img src="asset/images/buttonxacnhan.webp" alt="Yes">
+                    <span>Yes</span>
+                </button>
+                <button class="exit-cancel-btn" onclick="cancelExit()">
+                    <img src="asset/images/buttonxacnhan.webp" alt="No">
+                    <span>No</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,816 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'DalekPinpoint';
+    src: url('../asset/DalekPinpointBold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+body.menu-body {
+    font-family: 'DalekPinpoint', 'Arial', sans-serif;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.menu-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Image */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../asset/images/background.webp');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+/* Menu Content */
+.menu-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 60px;
+}
+
+/* Character Info - Top Left */
+.character-info {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    z-index: 20;
+}
+
+.character-banner {
+    background-image: url("../asset/images/buttonxacnhan.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 12px 28px;
+    min-width: 200px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-name {
+    color: white;
+    font-weight: bold;
+    font-size: 1.3em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Menu Center */
+.menu-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex: 1;
+    padding-bottom: 80px;
+}
+
+/* Game Logo */
+.game-logo {
+    width: 400px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.5)) 
+            drop-shadow(0 0 20px rgba(255, 215, 100, 0.3));
+    animation: logoGlow 2s ease-in-out infinite;
+}
+
+.game-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.5)) 
+                drop-shadow(0 0 20px rgba(255, 215, 100, 0.3));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(255, 200, 50, 0.7)) 
+                drop-shadow(0 0 30px rgba(255, 215, 100, 0.5));
+    }
+}
+
+/* Main Buttons */
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.menu-button {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.menu-button img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.menu-button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.menu-button:active {
+    transform: scale(0.98);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+/* Action Buttons - Bottom */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.action-btn {
+    width: 70px;
+    height: 70px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    position: relative;
+}
+
+.action-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.6));
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+/* Logout Button - Top Right */
+.logout-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: linear-gradient(135deg, rgba(200, 50, 50, 0.9) 0%, rgba(150, 20, 20, 0.85) 100%);
+    color: white;
+    border: 2px solid rgba(100, 20, 20, 0.6);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(200, 50, 50, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.2);
+    z-index: 20;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, rgba(220, 70, 70, 0.95) 0%, rgba(170, 40, 40, 0.9) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 50, 50, 0.6);
+}
+
+/* Guide Modal */
+.hidden { display: none; }
+
+.guide-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guide-modal.hidden { display: none; }
+
+.guide-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(2px);
+}
+
+.guide-dialog {
+    position: relative;
+    width: min(1150px, 94vw);
+    min-height: min(620px, 85vh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 32px 40px;
+    background-image: url('../asset/images/banghuongdanchoi.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.guide-title-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 260px;
+    height: 70px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    margin-top: -40px;
+}
+
+.guide-title-btn img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.guide-title-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.guide-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    padding: 16px 12px 8px;
+    overflow: auto;
+}
+
+.guide-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.guide-col h3 {
+    color: #a12d16;
+    margin: 8px 0;
+    font-size: 19px;
+}
+
+.guide-col p {
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .guide-dialog { height: 80vh; padding: 24px 18px; }
+    .guide-content { padding: 12px 4px 8px; }
+    .guide-columns { grid-template-columns: 1fr; }
+    .guide-title-btn { width: 220px; height: 64px; }
+}
+
+/* Settings Panel */
+.settings-panel {
+    position: fixed;
+    left: 28%;
+    top: 80%;
+    transform: translateY(-50%) translateX(0);
+    z-index: 900;
+    width: 300px;
+    background-image: url(../asset/images/bg-actionbuttoncaidat.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px 50px;
+    transition: transform 0.3s ease;
+}
+
+.settings-panel.hidden {
+    transform: translateY(-50%) translateX(-100%);
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.settings-label {
+    flex: 1;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.6);
+}
+
+.settings-toggle {
+    width: 60px;
+    height: 32px;
+    background: rgba(80, 40, 20, 0.7);
+    border: 2px solid rgba(120, 60, 30, 0.8);
+    border-radius: 16px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.toggle-indicator {
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: #666;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.toggle-indicator.active {
+    left: calc(100% - 27px);
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.volume-slider {
+    width: 100px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(80, 40, 20, 0.7);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .settings-panel {
+        width: 240px;
+        padding: 24px 18px;
+    }
+    .settings-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .settings-label {
+        font-size: 14px;
+    }
+}
+
+/* Game Mode Selection Modal */
+.gamemode-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.gamemode-modal.hidden { display: none; }
+
+.gamemode-overlay {
+    display: none;
+}
+
+.gamemode-dialog {
+    position: absolute;
+    top: 490px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 40px 20px;
+    background-image: url(../asset/images/bg-chonchedo.webp);
+    background-size: cover;
+    background-position: center;
+    pointer-events: auto;
+}
+
+.gamemode-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.gamemode-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.gamemode-btn {
+    position: relative;
+    width: 160px;
+    height: 60px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    margin: 0 auto;
+}
+
+.gamemode-btn img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gamemode-btn span {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.gamemode-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.gamemode-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .gamemode-dialog {
+        width: 280px;
+        top: 160px;
+        gap: 12px;
+        padding: 18px 16px;
+    }
+    .gamemode-title {
+        font-size: 18px;
+    }
+    .gamemode-btn {
+        width: 140px;
+        height: 52px;
+    }
+    .gamemode-btn span {
+        font-size: 18px;
+    }
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .game-logo {
+        width: 300px;
+    }
+
+    .main-buttons {
+        max-width: 350px;
+    }
+
+    .menu-button {
+        height: 70px;
+    }
+
+    .action-btn {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-content {
+        padding: 20px 30px;
+    }
+
+    .character-info {
+        top: 20px;
+        left: 20px;
+    }
+
+    .character-banner {
+        padding: 10px 20px;
+    }
+
+    .character-name {
+        font-size: 1.1em;
+    }
+
+    .game-logo {
+        width: 200px;
+        gap: 30px;
+    }
+
+    .main-buttons {
+        gap: 15px;
+        max-width: 300px;
+    }
+
+    .menu-button {
+        height: 60px;
+    }
+
+    .btn-text {
+        font-size: 1em;
+    }
+
+    .action-buttons {
+        gap: 30px;
+        bottom: 30px;
+    }
+
+    .action-btn {
+        width: 60px;
+        height: 60px;
+    }
+
+    .logout-btn {
+        top: 20px;
+        right: 20px;
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-content {
+        padding: 15px 15px;
+    }
+
+    .character-banner {
+        padding: 8px 15px;
+    }
+
+    .character-name {
+        font-size: 1em;
+    }
+
+    .menu-center {
+        gap: 30px;
+    }
+
+    .game-logo {
+        width: 150px;
+    }
+
+    .main-buttons {
+        gap: 10px;
+        max-width: 250px;
+    }
+
+    .menu-button {
+        height: 50px;
+    }
+
+    .btn-text {
+        font-size: 0.9em;
+    }
+
+    .action-buttons {
+        gap: 20px;
+    }
+
+    .action-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logout-btn {
+        padding: 8px 15px;
+        font-size: 0.8em;
+    }
+}
+
+.settings-exit-btn {
+    margin-top: 12px;
+    width: 100%;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+    transition: transform 0.2s ease, filter 0.2s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-exit-btn:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+.settings-exit-btn img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.settings-exit-btn span {
+    position: absolute;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.8px;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+}
+
+/* Exit Confirmation Modal */
+.exit-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.exit-modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.exit-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.exit-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 40px;
+}
+
+.exit-message {
+    color: #ffd87a;
+    font-weight: 800;
+    font-size: clamp(24px, 4vw, 36px);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+
+.exit-buttons {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.exit-confirm-btn,
+.exit-cancel-btn {
+    position: relative;
+    border: none;
+    background: none;
+    padding: 0;
+    width: 180px;
+    height: auto;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.exit-confirm-btn:hover,
+.exit-cancel-btn:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+
+.exit-confirm-btn img,
+.exit-cancel-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.exit-confirm-btn span,
+.exit-cancel-btn span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #1c1508;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+}

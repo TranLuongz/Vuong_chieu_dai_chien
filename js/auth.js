@@ -45,13 +45,18 @@ class AuthSystem {
     }
 
     // Đăng ký tài khoản mới
-    register(username, password) {
+    register(username, email, password) {
         // Validate username
         if (username.length < 4) {
-            return { success: false, message: '❌ Tài khoản phải có ít nhất 4 ký tự!' };
+            return { success: false, message: '❌ Tên nhân vật phải có ít nhất 4 ký tự!' };
         }
         if (!/^[a-zA-Z0-9_]+$/.test(username)) {
-            return { success: false, message: '❌ Tài khoản chỉ chứa chữ, số và dấu gạch dưới!' };
+            return { success: false, message: '❌ Tên nhân vật chỉ chứa chữ, số và dấu gạch dưới!' };
+        }
+
+        // Validate email
+        if (!email || email.trim() === '') {
+            return { success: false, message: '❌ Email hoặc SĐT không được để trống!' };
         }
 
         // Validate password
@@ -61,14 +66,15 @@ class AuthSystem {
 
         // Check if account exists
         if (this.accountExists(username)) {
-            return { success: false, message: '❌ Tài khoản đã tồn tại!' };
+            return { success: false, message: '❌ Tên nhân vật đã tồn tại!' };
         }
 
         // Create new account
         const accounts = this.getAllAccounts();
         const newAccount = {
             username: username,
-            password: password, // Note: Trong thực tế nên hash password
+            email: email,
+            password: password,
             createdAt: new Date().toISOString(),
             stats: {
                 gamesPlayed: 0,
@@ -79,7 +85,7 @@ class AuthSystem {
         accounts.push(newAccount);
         this.saveAccounts(accounts);
 
-        return { success: true, message: '✅ Đăng ký thành công! Vui lòng đăng nhập.' };
+        return { success: true, message: '✅ Đăng ký thành công! Chuyển hướng đến trò chơi...' };
     }
 
     // Đăng nhập
@@ -186,8 +192,8 @@ if (window.location.pathname.includes('login.html')) {
     // Check if already logged in
     const loginStatus = authSystem.isLoggedIn();
     if (loginStatus.loggedIn) {
-        // Redirect to game
-        window.location.href = 'index.html';
+        // Redirect to menu
+        window.location.href = 'menu.html';
     }
 
     // DOM Elements
@@ -198,20 +204,37 @@ if (window.location.pathname.includes('login.html')) {
     const loginFormElement = document.getElementById('loginFormElement');
     const registerFormElement = document.getElementById('registerFormElement');
 
-    // Switch between forms
-    showRegisterBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        loginForm.classList.add('hidden');
-        registerForm.classList.remove('hidden');
+    // Functions to switch forms
+    window.showLoginForm = function() {
+        const container = document.querySelector('.login-forms-container');
+        container.classList.remove('hidden');
+        loginForm.classList.add('active');
+        registerForm.classList.remove('active');
         clearMessages();
-    });
+    };
 
-    showLoginBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        registerForm.classList.add('hidden');
-        loginForm.classList.remove('hidden');
+    window.showRegisterForm = function() {
+        const container = document.querySelector('.login-forms-container');
+        container.classList.remove('hidden');
+        registerForm.classList.add('active');
+        loginForm.classList.remove('active');
         clearMessages();
-    });
+    };
+
+    // Form switching links
+    if (showLoginBtn) {
+        showLoginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+    }
+
+    if (showRegisterBtn) {
+        showRegisterBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterForm();
+        });
+    }
 
     // Login form submit
     loginFormElement.addEventListener('submit', (e) => {
@@ -219,13 +242,13 @@ if (window.location.pathname.includes('login.html')) {
         
         const username = document.getElementById('loginUsername').value.trim();
         const password = document.getElementById('loginPassword').value;
-        const rememberMe = document.getElementById('rememberMe').checked;
+        const rememberMe = false;
 
         const result = authSystem.login(username, password, rememberMe);
         
         if (result.success) {
-            // Redirect to game
-            window.location.href = 'index.html';
+            // Redirect to menu
+            window.location.href = 'menu.html';
         } else {
             showError('loginError', result.message);
         }
@@ -236,26 +259,18 @@ if (window.location.pathname.includes('login.html')) {
         e.preventDefault();
         
         const username = document.getElementById('registerUsername').value.trim();
+        const email = document.getElementById('registerEmail').value.trim();
         const password = document.getElementById('registerPassword').value;
-        const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
 
-        // Check password match
-        if (password !== passwordConfirm) {
-            showError('registerError', '❌ Mật khẩu xác nhận không khớp!');
-            return;
-        }
-
-        const result = authSystem.register(username, password);
+        const result = authSystem.register(username, email, password);
         
         if (result.success) {
             showSuccess('registerSuccess', result.message);
             // Clear form
             registerFormElement.reset();
-            // Switch to login after 2 seconds
+            // Redirect to menu page after 2 seconds
             setTimeout(() => {
-                registerForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-                clearMessages();
+                window.location.href = 'menu.html';
             }, 2000);
         } else {
             showError('registerError', result.message);
