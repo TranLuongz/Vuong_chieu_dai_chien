@@ -1,3 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'DalekPinpoint';
+    src: url('../asset/DalekPinpointBold.ttf') format('truetype');
+    font-weight: 700;
+}
 .login-body {
     background: #1a1a1a;
     overflow: hidden;
@@ -109,6 +120,7 @@
     background: none;
     border: none;
     cursor: pointer;
+    font-family: 'DalekPinpoint', 'Arial', sans-serif;
     padding: 0;
     transition: all 0.3s ease;
 }
@@ -188,10 +200,11 @@
 
 .auth-form-wrapper.login-form .form-group label {
     display: block;
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
     color: #ffffff;
     margin-bottom: 10px;
     font-weight: 800;
-    font-size: 1.15em;
+    font-size: 1.5em;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
@@ -212,6 +225,7 @@
 }
 
 .auth-form-wrapper.login-form .btn-submit {
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
     margin-top: 8px;
 }
 
@@ -222,6 +236,7 @@
 
 .auth-form-wrapper.register-form form {
     display: flex;
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
     flex-direction: column;
     gap: 18px;
     max-width: 100%;
@@ -237,7 +252,7 @@
     color: #ffffff;
     margin-bottom: 8px;
     font-weight: 800;
-    font-size: 1.1em;
+    font-size: 1.5em;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
@@ -261,6 +276,7 @@
     margin-top: 5px;
 }
 .social-login-resgister{
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
     margin-top: -75px;
     text-align: left;
     max-width: 545px;
@@ -326,7 +342,7 @@
 .btn-submit {
     padding: 14px 24px;
     background: url("../asset/images/buttonxacnhan.webp") center / contain no-repeat;
-    font-size: 1.25em;
+    font-size: 1.5em;
     cursor: pointer;
     transition: all 0.2s ease;
     width: 240px;
@@ -337,12 +353,14 @@
     letter-spacing: 1px;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
     align-self: end;
+    font-family: 'DalekPinpoint', 'Arial', sans-serif;
 }
 .btn-submit:hover { transform: translateY(-2px) scale(1.02); }
 .btn-submit:active { transform: translateY(0) scale(0.99); }
 
 /* Social Login Section */
 .social-login {
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
     text-align: left;
     max-width: 500px;
     margin-left: auto;
@@ -351,11 +369,11 @@
 
 .social-login-text {
     color: #ffffff;
-    font-size: 1em;
+    font-size: 1.5em;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
 }
 

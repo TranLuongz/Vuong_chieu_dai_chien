@@ -10,28 +10,52 @@ let hasUserInteracted = false;
 
 const CARD_LIBRARY = {
     viet: [
-        { id: 'pheviet1', image: 'asset/images/pheviet/pheviet1.webp', attack: 120, defense: 90 },
-        { id: 'pheviet2', image: 'asset/images/pheviet/pheviet2.webp', attack: 110, defense: 95 },
-        { id: 'pheviet3', image: 'asset/images/pheviet/pheviet3.webp', attack: 105, defense: 85 },
-        { id: 'pheviet4', image: 'asset/images/pheviet/pheviet4.webp', attack: 140, defense: 110 },
-        { id: 'pheviet5', image: 'asset/images/pheviet/pheviet5.webp', attack: 95, defense: 100 },
-        { id: 'pheviet6', image: 'asset/images/pheviet/pheviet6.webp', attack: 150, defense: 120 },
-        { id: 'pheviet7', image: 'asset/images/pheviet/pheviet7.webp', attack: 160, defense: 130 },
-        { id: 'pheviet8', image: 'asset/images/pheviet/pheviet8.webp', attack: 130, defense: 115 }
+        { id: 'pheviet1', image: 'asset/images/pheviet/pheviet1.webp', attack: 260, defense: 240 },
+        { id: 'pheviet2', image: 'asset/images/pheviet/pheviet2.webp', attack: 240, defense: 260 },
+        { id: 'pheviet3', image: 'asset/images/pheviet/pheviet3.webp', attack: 0, defense: 100},
+        { id: 'pheviet4', image: 'asset/images/pheviet/pheviet4.webp', attack: 0, defense: 75},
+        { id: 'pheviet5', image: 'asset/images/pheviet/pheviet5.webp', attack: 110, defense: 40 },
+        { id: 'pheviet6', image: 'asset/images/pheviet/pheviet6.webp', attack: 150, defense: 100 },
+        { id: 'pheviet7', image: 'asset/images/pheviet/pheviet7.webp', attack: 190, defense: 60 },
+        { id: 'pheviet8', image: 'asset/images/pheviet/pheviet8.webp', attack: 215, defense: 35 }
     ],
     dich: [
-        { id: 'phedich1', image: 'asset/images/phedich/phedich1.webp', attack: 115, defense: 100 },
-        { id: 'phedich2', image: 'asset/images/phedich/phedich2.webp', attack: 125, defense: 105 },
-        { id: 'phedich3', image: 'asset/images/phedich/phedich3.webp', attack: 135, defense: 110 },
-        { id: 'phedich4', image: 'asset/images/phedich/phedich4.webp', attack: 95, defense: 90 },
-        { id: 'phedich5', image: 'asset/images/phedich/phedich5.webp', attack: 145, defense: 120 },
-        { id: 'phedich6', image: 'asset/images/phedich/phedich6.webp', attack: 155, defense: 125 },
-        { id: 'phedich7', image: 'asset/images/phedich/phedich7.webp', attack: 165, defense: 135 },
-        { id: 'phedich8', image: 'asset/images/phedich/phedich8.webp', attack: 100, defense: 95 }
+        { id: 'phedich1', image: 'asset/images/phedich/phedich1.webp', attack: 280, defense: 220 },
+        { id: 'phedich2', image: 'asset/images/phedich/phedich2.webp', attack: 335, defense: 165 },
+        { id: 'phedich3', image: 'asset/images/phedich/phedich3.webp', attack: 0, defense: 65 },
+        { id: 'phedich4', image: 'asset/images/phedich/phedich4.webp', attack: 80, defense: 0 },
+        { id: 'phedich5', image: 'asset/images/phedich/phedich5.webp', attack: 125, defense: 25 },
+        { id: 'phedich6', image: 'asset/images/phedich/phedich6.webp', attack: 210, defense: 40 },
+        { id: 'phedich7', image: 'asset/images/phedich/phedich7.webp', attack: 195, defense: 55 },
+        { id: 'phedich8', image: 'asset/images/phedich/phedich8.webp', attack: 225, defense: 25 }
     ]
 };
 
 const TOTAL_CARDS = CARD_LIBRARY.viet.length;
+
+// Game state variables
+let gameState = {
+    playerDeck: [],
+    enemyDeck: [],
+    playerHand: [],
+    enemyHand: [],
+    playerSide: null,
+    enemySide: null,
+    selectedCards: [],
+    isPlayerTurn: true,
+    hasPlayedThisTurn: false,
+    turnTimer: 45,
+    timerInterval: null,
+    playerPlayedCards: [],
+    enemyPlayedCards: [],
+    playerHP: 500,
+    enemyHP: 500,
+    gameOver: false,
+    winner: null
+};
+
+// Cards that can play with another card
+const COMBO_CARDS = ['pheviet3', 'pheviet4', 'phedich3', 'phedich4'];
 
 document.addEventListener('DOMContentLoaded', () => {
     initializeAudio();
@@ -124,26 +148,34 @@ function initArenaAfterFlip(playerSide) {
 
     const opponentSide = playerSide === 'viet' ? 'dich' : 'viet';
 
-    const playerDeck = buildDeck(playerSide);
-    const enemyDeck = buildDeck(opponentSide);
+    gameState.playerSide = playerSide;
+    gameState.enemySide = opponentSide;
+    gameState.playerDeck = buildDeck(playerSide);
+    gameState.enemyDeck = buildDeck(opponentSide);
 
-    const playerHand = playerDeck.splice(0, HAND_SIZE);
-    const enemyHand = enemyDeck.splice(0, HAND_SIZE);
+    gameState.playerHand = gameState.playerDeck.splice(0, HAND_SIZE);
+    gameState.enemyHand = gameState.enemyDeck.splice(0, HAND_SIZE);
 
-    if (playerDeckEl) renderDeckStack(playerDeckEl, playerDeck.length);
-    if (enemyDeckEl) renderDeckStack(enemyDeckEl, enemyDeck.length);
+    if (playerDeckEl) renderDeckStack(playerDeckEl, gameState.playerDeck.length);
+    if (enemyDeckEl) renderDeckStack(enemyDeckEl, gameState.enemyDeck.length);
 
     // Update deck counter display
     const deckCounterEl = document.querySelector('.deck-count .deck-counter');
     if (deckCounterEl) {
-        deckCounterEl.textContent = String(playerDeck.length).padStart(2, '0');
+        deckCounterEl.textContent = String(gameState.playerDeck.length).padStart(2, '0');
     }
 
     const playerStartDelay = 320;
-    dealHand(playerHandEl, playerHand, playerStartDelay, false);
+    dealHand(playerHandEl, gameState.playerHand, playerStartDelay, false);
 
     const enemyStartDelay = playerStartDelay + HAND_SIZE * DEAL_INTERVAL + 260;
-    dealHand(enemyHandEl, enemyHand, enemyStartDelay, false);
+    dealHand(enemyHandEl, gameState.enemyHand, enemyStartDelay, true);
+
+    // Start game after dealing cards
+    setTimeout(() => {
+        initializeGameControls();
+        startPlayerTurn(true); // First turn
+    }, enemyStartDelay + HAND_SIZE * DEAL_INTERVAL + 500);
 }
 
 function buildDeck(side) {
@@ -204,9 +236,8 @@ function createCard(cardInfo, faceDown) {
     const imageUrl = normalizeImagePath(cardInfo.image) || CARD_BACK;
     if (!faceDown) {
         card.style.setProperty('--card-image', `url(${imageUrl})`);
-    } else {
-        card.style.backgroundImage = `url(${CARD_BACK})`;
     }
+    // face-down cards use CSS background-image from .face-down class
     return card;
 }
 
@@ -217,6 +248,593 @@ function normalizeImagePath(src) {
     if (cleaned.startsWith('../')) return cleaned;
     if (cleaned.startsWith('asset/')) return `../${cleaned}`;
     return `../asset/${cleaned}`;
+}
+
+// Initialize game controls
+function initializeGameControls() {
+    const playerHandEl = document.getElementById('playerHand');
+    const drawBtn = document.querySelector('.draw-btn');
+    const attackBtn = document.querySelector('.attack-btn');
+
+    // Add click handlers to player cards
+    if (playerHandEl) {
+        playerHandEl.addEventListener('click', handleCardClick);
+    }
+
+    // Disable draw button (auto-draw at start of turn)
+    if (drawBtn) {
+        drawBtn.style.opacity = '0.5';
+        drawBtn.style.pointerEvents = 'none';
+        drawBtn.title = 'Tự động rút bài mỗi lượt';
+    }
+
+    // Attack button
+    if (attackBtn) {
+        attackBtn.addEventListener('click', handleAttack);
+    }
+}
+
+// Handle card selection
+function handleCardClick(e) {
+    if (!gameState.isPlayerTurn) return;
+    
+    const card = e.target.closest('.card');
+    if (!card) return;
+
+    const cardId = card.dataset.id;
+    
+    // Check if card is already selected
+    const selectedIndex = gameState.selectedCards.findIndex(c => c === cardId);
+    
+    if (selectedIndex !== -1) {
+        // Deselect card
+        gameState.selectedCards.splice(selectedIndex, 1);
+        card.classList.remove('selected');
+    } else {
+        // Check selection rules
+        const canSelect = canSelectCard(cardId);
+        if (canSelect) {
+            gameState.selectedCards.push(cardId);
+            card.classList.add('selected');
+        }
+    }
+}
+
+// Check if card can be selected based on combo rules
+function canSelectCard(cardId) {
+    if (gameState.selectedCards.length === 0) return true;
+    
+    if (gameState.selectedCards.length === 1) {
+        const firstCard = gameState.selectedCards[0];
+        // Allow second selection if either first or new one is combo card
+        return COMBO_CARDS.includes(firstCard) || COMBO_CARDS.includes(cardId);
+    }
+    
+    // Already have 2 cards selected
+    return false;
+}
+
+// Handle draw card
+function handleDrawCard() {
+    // Draw button is disabled - cards auto-draw at start of turn
+    return;
+}
+
+// Handle attack
+function handleAttack() {
+    if (!gameState.isPlayerTurn) return;
+    if (gameState.hasPlayedThisTurn) return;
+    if (gameState.selectedCards.length === 0) return;
+    
+    // Store card info
+    gameState.playerPlayedCards = gameState.selectedCards.map(cardId => {
+        return gameState.playerHand.find(c => c.id === cardId);
+    });
+    
+    // Display face-down cards
+    displayPlayedCards('player');
+    
+    // Remove played cards from hand
+    gameState.selectedCards.forEach(cardId => {
+        const cardIndex = gameState.playerHand.findIndex(c => c.id === cardId);
+        if (cardIndex !== -1) {
+            gameState.playerHand.splice(cardIndex, 1);
+        }
+    });
+    
+    // Clear selection
+    gameState.selectedCards = [];
+    gameState.hasPlayedThisTurn = true;
+    
+    // Re-render player hand
+    const playerHandEl = document.getElementById('playerHand');
+    if (playerHandEl) {
+        renderHand(playerHandEl, gameState.playerHand, false);
+    }
+    
+    // End turn
+    endPlayerTurn();
+}
+
+// Play cards to the center
+function playCards(cardIds, side) {
+    const arenaStage = document.getElementById('arenaStage');
+    if (!arenaStage) return;
+    
+    // Create battle area if not exists
+    let battleArea = document.getElementById('battleArea');
+    if (!battleArea) {
+        battleArea = document.createElement('div');
+        battleArea.id = 'battleArea';
+        battleArea.className = 'battle-area';
+        arenaStage.appendChild(battleArea);
+    }
+    
+    // Clear previous cards
+    battleArea.innerHTML = '';
+    
+    // Add played cards to battle area
+    cardIds.forEach((cardId, index) => {
+        const sourceHand = side === 'enemy' ? gameState.enemyHand : gameState.playerHand;
+        const cardInfo = sourceHand.find(c => c.id === cardId);
+        if (cardInfo) {
+            const card = createCard(cardInfo, false);
+            card.classList.add('dealt', 'played');
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.addEventListener('click', () => showCardModal(cardInfo));
+            battleArea.appendChild(card);
+        }
+    });
+}
+
+// Display face-down played cards
+function displayPlayedCards(side) {
+    const arenaStage = document.getElementById('arenaStage');
+    if (!arenaStage) return;
+    
+    let battleArea = document.getElementById('battleArea');
+    if (!battleArea) {
+        battleArea = document.createElement('div');
+        battleArea.id = 'battleArea';
+        battleArea.className = 'battle-area';
+        arenaStage.appendChild(battleArea);
+    }
+    
+    const playedCards = side === 'enemy' ? gameState.enemyPlayedCards : gameState.playerPlayedCards;
+    
+    playedCards.forEach((cardInfo, index) => {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'card dealt played face-down';
+        cardEl.style.animationDelay = `${index * 0.1}s`;
+        cardEl.dataset.id = cardInfo.id;
+        cardEl.title = 'Click để xem chi tiết';
+        cardEl.addEventListener('click', () => showCardModal(cardInfo));
+        battleArea.appendChild(cardEl);
+    });
+}
+
+// Reveal and calculate damage
+function revealAndResolve() {
+    const battleArea = document.getElementById('battleArea');
+    if (!battleArea) return;
+    
+    // Replace face-down with actual cards
+    battleArea.innerHTML = '';
+    
+    // Show player cards
+    gameState.playerPlayedCards.forEach((cardInfo, index) => {
+        const card = createCard(cardInfo, false);
+        card.classList.add('dealt', 'played');
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.addEventListener('click', () => showCardModal(cardInfo));
+        battleArea.appendChild(card);
+    });
+    
+    // Show enemy cards
+    gameState.enemyPlayedCards.forEach((cardInfo, index) => {
+        const card = createCard(cardInfo, false);
+        card.classList.add('dealt', 'played');
+        card.style.animationDelay = `${(gameState.playerPlayedCards.length + index) * 0.1}s`;
+        card.addEventListener('click', () => showCardModal(cardInfo));
+        battleArea.appendChild(card);
+    });
+    
+    // Calculate damage
+    setTimeout(() => {
+        const damage = calculateDamage(gameState.playerPlayedCards, gameState.enemyPlayedCards);
+        applyDamage(damage);
+        
+        // Show popup
+        setTimeout(() => {
+            showDamagePopup(damage);
+            
+            // Clear battle area after popup
+            setTimeout(() => {
+                battleArea.innerHTML = '';
+                gameState.playerPlayedCards = [];
+                gameState.enemyPlayedCards = [];
+                
+                // Check game over
+                if (checkGameOver()) {
+                    return;
+                }
+            }, 5500);
+        }, 1000);
+    }, gameState.playerPlayedCards.length * 100 + gameState.enemyPlayedCards.length * 100);
+    console.log('Player played:', gameState.playerPlayedCards);
+    console.log('Enemy played:', gameState.enemyPlayedCards);
+    console.log('Damage calc:', calculateDamage(gameState.playerPlayedCards, gameState.enemyPlayedCards));
+}
+
+// Calculate damage based on cards played
+function calculateDamage(playerCards, enemyCards) {
+    const playerTotalAttack = playerCards.reduce((sum, c) => sum + (c.attack || 0), 0);
+    const enemyTotalDefense = enemyCards.reduce((sum, c) => sum + (c.defense || 0), 0);
+    const playerDamage = Math.max(0, playerTotalAttack - enemyTotalDefense);
+    
+    const enemyTotalAttack = enemyCards.reduce((sum, c) => sum + (c.attack || 0), 0);
+    const playerTotalDefense = playerCards.reduce((sum, c) => sum + (c.defense || 0), 0);
+    const enemyDamage = Math.max(0, enemyTotalAttack - playerTotalDefense);
+    
+    return { playerDamage, enemyDamage };
+}
+
+// Apply damage to HP
+function applyDamage(damage) {
+    gameState.playerHP -= damage.enemyDamage;
+    gameState.enemyHP -= damage.playerDamage;
+    
+    gameState.playerHP = Math.max(0, gameState.playerHP);
+    gameState.enemyHP = Math.max(0, gameState.enemyHP);
+    
+    // Update HP display with animation
+    updateHPDisplay();
+}
+
+// Update HP display
+function updateHPDisplay() {
+    const playerHPEl = document.querySelector('.nameplate.player .hp');
+    const enemyHPEl = document.querySelector('.nameplate.opponent .hp');
+    
+    if (playerHPEl) playerHPEl.textContent = `Máu: ${gameState.playerHP}`;
+    if (enemyHPEl) enemyHPEl.textContent = `Máu: ${gameState.enemyHP}`;
+}
+
+// Show damage popup
+function showDamagePopup(damage) {
+    // Build full-screen overlay to allow click-outside to close
+    const overlay = document.createElement('div');
+    overlay.className = 'damage-overlay';
+
+    // Damage numbers for display: negative values indicate HP lost
+    const youDelta = damage.enemyDamage > 0 ? `-${damage.enemyDamage}` : '0';
+    const enemyDelta = damage.playerDamage > 0 ? `-${damage.playerDamage}` : '0';
+
+    const popup = document.createElement('div');
+    popup.className = 'damage-popup';
+    popup.innerHTML = `
+        <div class="damage-title">THỐNG KÊ SÁT THƯƠNG</div>
+        <div class="damage-columns">
+            <div class="col">
+                <div class="col-title">BẠN</div>
+                <div class="col-value">${youDelta}</div>
+            </div>
+            <div class="col">
+                <div class="col-title">ĐỊCH</div>
+                <div class="col-value enemy">${enemyDelta}</div>
+            </div>
+        </div>
+    `;
+
+    // Prevent overlay close when clicking on popup
+    popup.addEventListener('click', (e) => e.stopPropagation());
+
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+
+    // Auto close after 5s
+    const autoClose = setTimeout(() => {
+        overlay.classList.add('fade-out');
+        setTimeout(() => overlay.remove(), 300);
+    }, 5000);
+
+    // Click outside to close immediately
+    overlay.addEventListener('click', () => {
+        clearTimeout(autoClose);
+        overlay.remove();
+    });
+}
+
+// Check if game is over
+function checkGameOver() {
+    if (gameState.playerHP <= 0 || gameState.enemyHP <= 0 || 
+        (gameState.playerDeck.length === 0 && gameState.playerHand.length === 0) ||
+        (gameState.enemyDeck.length === 0 && gameState.enemyHand.length === 0)) {
+        
+        gameState.gameOver = true;
+        
+        // Determine winner
+        let winner = null;
+        if (gameState.playerHP > gameState.enemyHP) {
+            winner = 'player';
+        } else if (gameState.enemyHP > gameState.playerHP) {
+            winner = 'enemy';
+        } else {
+            winner = 'draw';
+        }
+        
+        showGameOverScreen(winner);
+        return true;
+    }
+    return false;
+}
+
+// Show game over screen
+function showGameOverScreen(winner) {
+    const overlay = document.createElement('div');
+    overlay.className = 'game-over-overlay';
+    overlay.innerHTML = `
+        <div class="game-over-content">
+            <div class="game-over-title">${winner === 'player' ? 'BẠN THẮNG!' : winner === 'enemy' ? 'BẠN THUA!' : 'HÒA'}</div>
+            <div class="game-over-stats">
+                <div>Máu bạn: ${gameState.playerHP}</div>
+                <div>Máu máy: ${gameState.enemyHP}</div>
+            </div>
+            <button onclick="location.href='menu.html'">Về Menu</button>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+// Show card detail modal
+function showCardModal(cardInfo) {
+    const modal = document.createElement('div');
+    modal.className = 'card-modal';
+    modal.innerHTML = `
+        <div class="modal-backdrop" onclick="this.parentElement.remove()"></div>
+        <div class="modal-card-only"></div>
+    `;
+    document.body.appendChild(modal);
+
+    // Create a real card element so it looks identical, just larger
+    const cardEl = createCard(cardInfo, false);
+    cardEl.classList.add('dealt');
+    modal.querySelector('.modal-card-only').appendChild(cardEl);
+
+    // Close when clicking backdrop
+    modal.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-backdrop')) {
+            modal.remove();
+        }
+    });
+}
+
+// Render hand without animation
+function renderHand(container, cards, faceDown) {
+    if (!container) return;
+    container.innerHTML = '';
+    cards.forEach(cardInfo => {
+        const card = createCard(cardInfo, faceDown);
+        card.classList.add('dealt');
+        // Add swipe/drag up gesture to show card detail modal
+        if (!faceDown) {
+            addCardGestureListener(card, cardInfo);
+        }
+        container.appendChild(card);
+    });
+}
+
+// Add swipe/drag up listener to card
+function addCardGestureListener(cardEl, cardInfo) {
+    let touchStartY = 0;
+    let touchEndY = 0;
+    
+    // For touch devices
+    cardEl.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    
+    cardEl.addEventListener('touchend', (e) => {
+        touchEndY = e.changedTouches[0].clientY;
+        const swipeDistance = touchStartY - touchEndY;
+        // Swipe up by at least 50px
+        if (swipeDistance > 50) {
+            showCardModal(cardInfo);
+        }
+    }, { passive: true });
+    
+    // For mouse drag up (press and drag)
+    let isMouseDown = false;
+    let mouseStartY = 0;
+    
+    cardEl.addEventListener('mousedown', (e) => {
+        isMouseDown = true;
+        mouseStartY = e.clientY;
+    });
+    
+    cardEl.addEventListener('mousemove', (e) => {
+        if (isMouseDown) {
+            const dragDistance = mouseStartY - e.clientY;
+            // Show card when dragging up by 30px
+            if (dragDistance > 30) {
+                isMouseDown = false;
+                showCardModal(cardInfo);
+            }
+        }
+    });
+    
+    cardEl.addEventListener('mouseup', () => {
+        isMouseDown = false;
+    });
+    
+    cardEl.addEventListener('mouseleave', () => {
+        isMouseDown = false;
+    });
+}
+
+// Choose enemy cards to play: one card, or two if combo card involved
+function chooseEnemyPlay() {
+    const hand = gameState.enemyHand.slice();
+    if (hand.length === 0) return [];
+    
+    // Pick a random card
+    const first = hand[Math.floor(Math.random() * hand.length)].id;
+    
+    // Determine if can play two cards
+    if (hand.length > 1 && COMBO_CARDS.includes(first)) {
+        const others = hand.filter(c => c.id !== first);
+        const second = others[Math.floor(Math.random() * others.length)].id;
+        return [first, second];
+    }
+    
+    // 20% chance to try combo by picking special as second if first not special
+    if (hand.length > 1 && !COMBO_CARDS.includes(first)) {
+        const specials = hand.filter(c => COMBO_CARDS.includes(c.id));
+        if (specials.length > 0 && Math.random() < 0.2) {
+            const second = specials[Math.floor(Math.random() * specials.length)].id;
+            return [first, second];
+        }
+    }
+    
+    return [first];
+}
+
+// Timer functions
+function startTurnTimer() {
+    gameState.turnTimer = 45;
+    updateTimerDisplay();
+    
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+    }
+    
+    gameState.timerInterval = setInterval(() => {
+        gameState.turnTimer--;
+        updateTimerDisplay();
+        
+        if (gameState.turnTimer <= 0) {
+            clearInterval(gameState.timerInterval);
+            if (gameState.isPlayerTurn) {
+                endPlayerTurn();
+            } else {
+                endEnemyTurn();
+            }
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const timerText = document.querySelector('.timer-text');
+    if (timerText) {
+        timerText.textContent = `${gameState.turnTimer} s`;
+    }
+}
+
+// Start player turn with auto-draw
+function startPlayerTurn(isFirstTurn = false) {
+    if (gameState.gameOver) return;
+    
+    gameState.isPlayerTurn = true;
+    gameState.hasPlayedThisTurn = false;
+    
+    // Check game over before turn
+    if (checkGameOver()) return;
+    
+    // Draw 1 card at start of turn
+    if (gameState.playerDeck.length > 0) {
+        const drawnCard = gameState.playerDeck.shift();
+        gameState.playerHand.push(drawnCard);
+        
+        // Update UI
+        const deckCounterEl = document.querySelector('.deck-count .deck-counter');
+        if (deckCounterEl) {
+            deckCounterEl.textContent = String(gameState.playerDeck.length).padStart(2, '0');
+        }
+        
+        const playerHandEl = document.getElementById('playerHand');
+        if (playerHandEl) {
+            renderHand(playerHandEl, gameState.playerHand, false);
+        }
+        
+        const playerDeckEl = document.getElementById('playerDeck');
+        if (playerDeckEl) {
+            renderDeckStack(playerDeckEl, gameState.playerDeck.length);
+        }
+    }
+    
+    startTurnTimer();
+}
+
+// End player turn
+function endPlayerTurn() {
+    gameState.isPlayerTurn = false;
+    gameState.selectedCards = [];
+    
+    // Clear selected state from cards
+    const playerCards = document.querySelectorAll('#playerHand .card');
+    playerCards.forEach(card => card.classList.remove('selected'));
+    
+    // Start enemy turn
+    setTimeout(() => {
+        startEnemyTurn();
+    }, 500);
+}
+
+// Enemy turn (simple AI)
+function startEnemyTurn() {
+    if (gameState.gameOver) return;
+    
+    // Enemy draws a card at start of turn
+    if (gameState.enemyDeck.length > 0) {
+        const drawnCard = gameState.enemyDeck.shift();
+        gameState.enemyHand.push(drawnCard);
+        
+        const enemyHandEl = document.getElementById('enemyHand');
+        if (enemyHandEl) {
+            renderHand(enemyHandEl, gameState.enemyHand, true);
+        }
+    }
+    
+    startTurnTimer();
+    
+    setTimeout(() => {
+        // Enemy chooses cards to play
+        const chosenIds = chooseEnemyPlay();
+        if (chosenIds.length > 0) {
+            // Store card info
+            gameState.enemyPlayedCards = chosenIds.map(cardId => {
+                return gameState.enemyHand.find(c => c.id === cardId);
+            });
+            
+            // Display face-down cards
+            displayPlayedCards('enemy');
+            
+            // Remove from enemy hand
+            chosenIds.forEach(cardId => {
+                const idx = gameState.enemyHand.findIndex(c => c.id === cardId);
+                if (idx !== -1) gameState.enemyHand.splice(idx, 1);
+            });
+            
+            // Re-render enemy hand face-down
+            const enemyHandEl = document.getElementById('enemyHand');
+            if (enemyHandEl) {
+                renderHand(enemyHandEl, gameState.enemyHand, true);
+            }
+        }
+        
+        // Now reveal and resolve
+        revealAndResolve();
+        
+        // Finish enemy turn after all resolve
+        setTimeout(() => {
+            endEnemyTurn();
+        }, 8000);
+    }, 1500);
+}
+
+function endEnemyTurn() {
+    if (gameState.gameOver) return;
+    startPlayerTurn();
 }
 
 // Settings Panel Functions

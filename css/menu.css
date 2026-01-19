@@ -62,13 +62,14 @@ body.menu-body {
 }
 
 .character-banner {
-    background-image: url("../asset/images/buttonxacnhan.webp");
+    background-image: url(../asset/images/buttonxacnhan.webp);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    padding: 12px 28px;
+    padding: 0px 32px;
     min-width: 200px;
     min-height: 60px;
+    font-size: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -138,6 +139,8 @@ body.menu-body {
     border: none;
     cursor: pointer;
     display: flex;
+    font-size: 20px;
+    font-family: 'DalekPinpoint', 'Arial', sans-serif;
     align-items: center;
     justify-content: center;
     transition: transform 0.2s ease, filter 0.2s ease;
@@ -299,6 +302,7 @@ body.menu-body {
 }
 
 .guide-content {
+    font-family: none;
     flex: 1;
     width: 100%;
     max-width: 1000px;
@@ -699,6 +703,7 @@ body.menu-body {
     transition: transform 0.2s ease, filter 0.2s ease;
     position: relative;
     display: flex;
+    font-family: 'DalekPinpoint', sans-serif;
     align-items: center;
     justify-content: center;
 }
