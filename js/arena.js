@@ -44,6 +44,7 @@ let gameState = {
     selectedCards: [],
     isPlayerTurn: true,
     hasPlayedThisTurn: false,
+    hasDrawnThisTurn: false,
     turnTimer: 45,
     timerInterval: null,
     playerPlayedCards: [],
@@ -51,7 +52,9 @@ let gameState = {
     playerHP: 500,
     enemyHP: 500,
     gameOver: false,
-    winner: null
+    winner: null,
+    gameMode: 'pvp', // 'pvp' or 'pve'
+    selectedPVESide: null // for PVE: 'viet' or 'dich'
 };
 
 // Cards that can play with another card
@@ -60,7 +63,18 @@ const COMBO_CARDS = ['pheviet3', 'pheviet4', 'phedich3', 'phedich4'];
 document.addEventListener('DOMContentLoaded', () => {
     initializeAudio();
     setupUserInteraction();
-    startCoinFlip(initArenaAfterFlip);
+    
+    // Check if PVE mode
+    const gameMode = sessionStorage.getItem('vt_selected_mode') || 'pvp';
+    gameState.gameMode = gameMode;
+    
+    if (gameMode === 'pve') {
+        // PVE mode - show coin with select button, no spinning
+        startPVECoinFlip();
+    } else {
+        // PVP mode - normal coin flip
+        startCoinFlip(initArenaAfterFlip);
+    }
 });
 
 function initializeAudio() {
@@ -99,6 +113,59 @@ function setupUserInteraction() {
         }
     };
     events.forEach(e => document.addEventListener(e, unmute, { once: true }));
+}
+
+// PVE Coin Flip - static display with button
+function startPVECoinFlip() {
+    const overlay = document.getElementById('coinOverlay');
+    const coin = document.getElementById('coin');
+    const label = document.getElementById('coinLabel');
+    const pveCoinSelectBtn = document.getElementById('pveCoinSelectBtn');
+    const faceViet = document.querySelector('.coin-viet img');
+    const faceDich = document.querySelector('.coin-dich img');
+    
+    if (!overlay || !coin || !label || !pveCoinSelectBtn) return;
+
+    const neutralSrc = 'asset/images/xu.webp';
+    if (faceViet) faceViet.src = neutralSrc;
+    if (faceDich) faceDich.src = neutralSrc;
+
+    overlay.classList.add('active');
+    coin.classList.remove('show-viet', 'show-dich', 'spinning');
+    label.textContent = ''; // Empty label for PVE
+    
+    // Show select button after a short delay
+    setTimeout(() => {
+        pveCoinSelectBtn.classList.remove('hidden');
+    }, 400);
+}
+
+function openPVESideSelectionArena() {
+    const modal = document.getElementById('arenaPVESideModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+}
+
+function closePVESideSelectionArena() {
+    const modal = document.getElementById('arenaPVESideModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+}
+
+function selectArenaPVESide(side) {
+    gameState.selectedPVESide = side;
+    closePVESideSelectionArena();
+    
+    // Close coin overlay and start game
+    const overlay = document.getElementById('coinOverlay');
+    if (overlay) {
+        overlay.classList.remove('active');
+    }
+    
+    // Start game with selected side
+    setTimeout(() => {
+        initArenaAfterFlip(side);
+    }, 400);
 }
 
 function startCoinFlip(onComplete) {
@@ -193,7 +260,8 @@ function renderDeckStack(container, remainingCount) {
     if (!container) return;
     container.innerHTML = '';
 
-    const stackCount = Math.max(0, remainingCount);
+    // Always show at least 1 card (face-down placeholder)
+    const stackCount = Math.max(1, remainingCount);
     for (let i = 0; i < stackCount; i += 1) {
         const card = document.createElement('div');
         card.className = 'deck-card';
@@ -202,10 +270,11 @@ function renderDeckStack(container, remainingCount) {
         container.appendChild(card);
     }
 
-    if (stackCount > 0) {
+    // Only show counter if there are actual cards remaining
+    if (remainingCount > 0) {
         const counter = document.createElement('div');
         counter.className = 'deck-counter';
-        counter.textContent = stackCount;
+        counter.textContent = remainingCount;
         container.appendChild(counter);
     }
 }
@@ -261,11 +330,12 @@ function initializeGameControls() {
         playerHandEl.addEventListener('click', handleCardClick);
     }
 
-    // Disable draw button (auto-draw at start of turn)
+    // Enable draw button for manual drawing
     if (drawBtn) {
-        drawBtn.style.opacity = '0.5';
-        drawBtn.style.pointerEvents = 'none';
-        drawBtn.title = 'Tự động rút bài mỗi lượt';
+        drawBtn.addEventListener('click', handleDrawCard);
+        drawBtn.style.opacity = '1';
+        drawBtn.style.pointerEvents = 'auto';
+        drawBtn.title = 'Rút bài từ bộ bài';
     }
 
     // Attack button
@@ -316,8 +386,72 @@ function canSelectCard(cardId) {
 
 // Handle draw card
 function handleDrawCard() {
-    // Draw button is disabled - cards auto-draw at start of turn
-    return;
+    if (!gameState.isPlayerTurn) return;
+    if (gameState.hasDrawnThisTurn) return; // Chỉ rút 1 lá/lượt
+    if (gameState.playerDeck.length === 0) return;
+    
+    // Draw one card
+    const drawnCard = gameState.playerDeck.shift();
+    gameState.playerHand.push(drawnCard);
+    gameState.hasDrawnThisTurn = true;
+    
+    // Update deck counter
+    const deckCounterEl = document.querySelector('.deck-count .deck-counter');
+    if (deckCounterEl) {
+        deckCounterEl.textContent = String(gameState.playerDeck.length).padStart(2, '0');
+    }
+    
+    // Re-render player hand
+    const playerHandEl = document.getElementById('playerHand');
+    if (playerHandEl) {
+        renderHand(playerHandEl, gameState.playerHand, false);
+    }
+    
+    // Update deck stack display
+    const playerDeckEl = document.getElementById('playerDeck');
+    if (playerDeckEl) {
+        renderDeckStack(playerDeckEl, gameState.playerDeck.length);
+    }
+    
+    // Disable draw button after drawing
+    const drawBtn = document.querySelector('.draw-btn');
+    if (drawBtn) {
+        const btnText = drawBtn.querySelector('span');
+        drawBtn.style.opacity = '0.5';
+        drawBtn.style.pointerEvents = 'none';
+        // Check if deck is now empty
+        if (gameState.playerDeck.length === 0 && btnText) {
+            btnText.textContent = 'Hết bài';
+        }
+    }
+}
+
+// Auto play cards when time runs out
+function autoPlayCards() {
+    if (gameState.playerHand.length === 0) {
+        endPlayerTurn();
+        return;
+    }
+    
+    // Randomly select 1 or 2 cards to play
+    const numCards = Math.min(gameState.playerHand.length, Math.random() < 0.3 ? 2 : 1);
+    const selectedCards = [];
+    
+    // Pick random cards
+    for (let i = 0; i < numCards; i++) {
+        const availableCards = gameState.playerHand.filter(c => !selectedCards.includes(c.id));
+        if (availableCards.length > 0) {
+            const randomCard = availableCards[Math.floor(Math.random() * availableCards.length)];
+            selectedCards.push(randomCard.id);
+        }
+    }
+    
+    if (selectedCards.length > 0) {
+        gameState.selectedCards = selectedCards;
+        handleAttack();
+    } else {
+        endPlayerTurn();
+    }
 }
 
 // Handle attack
@@ -372,8 +506,13 @@ function playCards(cardIds, side) {
     
     // Clear previous cards
     battleArea.innerHTML = '';
+
+    // Ensure row for this side
+    const row = document.createElement('div');
+    row.className = `battle-row ${side}`;
+    battleArea.appendChild(row);
     
-    // Add played cards to battle area
+    // Add played cards to battle row
     cardIds.forEach((cardId, index) => {
         const sourceHand = side === 'enemy' ? gameState.enemyHand : gameState.playerHand;
         const cardInfo = sourceHand.find(c => c.id === cardId);
@@ -382,7 +521,7 @@ function playCards(cardIds, side) {
             card.classList.add('dealt', 'played');
             card.style.animationDelay = `${index * 0.1}s`;
             card.addEventListener('click', () => showCardModal(cardInfo));
-            battleArea.appendChild(card);
+            row.appendChild(card);
         }
     });
 }
@@ -401,6 +540,19 @@ function displayPlayedCards(side) {
     }
     
     const playedCards = side === 'enemy' ? gameState.enemyPlayedCards : gameState.playerPlayedCards;
+
+    // Ensure a dedicated row per side
+    let row = battleArea.querySelector(`.battle-row.${side}`);
+    if (!row) {
+        row = document.createElement('div');
+        row.className = `battle-row ${side}`;
+        if (side === 'enemy' && battleArea.firstChild) {
+            battleArea.insertBefore(row, battleArea.firstChild);
+        } else {
+            battleArea.appendChild(row);
+        }
+    }
+    row.innerHTML = '';
     
     playedCards.forEach((cardInfo, index) => {
         const cardEl = document.createElement('div');
@@ -409,7 +561,7 @@ function displayPlayedCards(side) {
         cardEl.dataset.id = cardInfo.id;
         cardEl.title = 'Click để xem chi tiết';
         cardEl.addEventListener('click', () => showCardModal(cardInfo));
-        battleArea.appendChild(cardEl);
+        row.appendChild(cardEl);
     });
 }
 
@@ -420,23 +572,31 @@ function revealAndResolve() {
     
     // Replace face-down with actual cards
     battleArea.innerHTML = '';
+
+    // Prepare rows
+    const enemyRow = document.createElement('div');
+    enemyRow.className = 'battle-row enemy';
+    const playerRow = document.createElement('div');
+    playerRow.className = 'battle-row player';
+    battleArea.appendChild(enemyRow);
+    battleArea.appendChild(playerRow);
     
-    // Show player cards
-    gameState.playerPlayedCards.forEach((cardInfo, index) => {
+    // Show enemy cards (top)
+    gameState.enemyPlayedCards.forEach((cardInfo, index) => {
         const card = createCard(cardInfo, false);
         card.classList.add('dealt', 'played');
         card.style.animationDelay = `${index * 0.1}s`;
         card.addEventListener('click', () => showCardModal(cardInfo));
-        battleArea.appendChild(card);
+        enemyRow.appendChild(card);
     });
     
-    // Show enemy cards
-    gameState.enemyPlayedCards.forEach((cardInfo, index) => {
+    // Show player cards (bottom)
+    gameState.playerPlayedCards.forEach((cardInfo, index) => {
         const card = createCard(cardInfo, false);
         card.classList.add('dealt', 'played');
-        card.style.animationDelay = `${(gameState.playerPlayedCards.length + index) * 0.1}s`;
+        card.style.animationDelay = `${(gameState.enemyPlayedCards.length + index) * 0.1}s`;
         card.addEventListener('click', () => showCardModal(cardInfo));
-        battleArea.appendChild(card);
+        playerRow.appendChild(card);
     });
     
     // Calculate damage
@@ -573,14 +733,22 @@ function checkGameOver() {
 function showGameOverScreen(winner) {
     const overlay = document.createElement('div');
     overlay.className = 'game-over-overlay';
+    
+    const titleText = winner === 'player' ? 'Chiến Thắng' : winner === 'enemy' ? 'Thua Cuộc' : 'Hòa';
+    
     overlay.innerHTML = `
         <div class="game-over-content">
-            <div class="game-over-title">${winner === 'player' ? 'BẠN THẮNG!' : winner === 'enemy' ? 'BẠN THUA!' : 'HÒA'}</div>
-            <div class="game-over-stats">
-                <div>Máu bạn: ${gameState.playerHP}</div>
-                <div>Máu máy: ${gameState.enemyHP}</div>
+            <div class="game-over-title">${titleText}</div>
+            <div class="game-over-buttons">
+                <button class="game-btn play-again-btn" onclick="location.reload()">
+                    <img src="asset/images/buttonxacnhan.webp" alt="Chơi Tiếp">
+                    <span>Chơi Tiếp</span>
+                </button>
+                <button class="game-btn exit-btn" onclick="location.href='menu.html'">
+                    <img src="asset/images/buttonxacnhan.webp" alt="Thoát">
+                    <span>Thoát</span>
+                </button>
             </div>
-            <button onclick="location.href='menu.html'">Về Menu</button>
         </div>
     `;
     document.body.appendChild(overlay);
@@ -715,7 +883,17 @@ function startTurnTimer() {
         if (gameState.turnTimer <= 0) {
             clearInterval(gameState.timerInterval);
             if (gameState.isPlayerTurn) {
-                endPlayerTurn();
+                // Tự động rút bài nếu chưa rút
+                if (!gameState.hasDrawnThisTurn && gameState.playerDeck.length > 0) {
+                    handleDrawCard();
+                }
+                
+                // Tự động đánh nếu chưa đánh và có bài
+                if (!gameState.hasPlayedThisTurn && gameState.playerHand.length > 0) {
+                    autoPlayCards();
+                } else {
+                    endPlayerTurn();
+                }
             } else {
                 endEnemyTurn();
             }
@@ -730,37 +908,36 @@ function updateTimerDisplay() {
     }
 }
 
-// Start player turn with auto-draw
+// Start player turn (no auto-draw)
 function startPlayerTurn(isFirstTurn = false) {
     if (gameState.gameOver) return;
     
     gameState.isPlayerTurn = true;
     gameState.hasPlayedThisTurn = false;
+    gameState.hasDrawnThisTurn = false;
     
     // Check game over before turn
     if (checkGameOver()) return;
     
-    // Draw 1 card at start of turn
-    if (gameState.playerDeck.length > 0) {
-        const drawnCard = gameState.playerDeck.shift();
-        gameState.playerHand.push(drawnCard);
-        
-        // Update UI
-        const deckCounterEl = document.querySelector('.deck-count .deck-counter');
-        if (deckCounterEl) {
-            deckCounterEl.textContent = String(gameState.playerDeck.length).padStart(2, '0');
-        }
-        
-        const playerHandEl = document.getElementById('playerHand');
-        if (playerHandEl) {
-            renderHand(playerHandEl, gameState.playerHand, false);
-        }
-        
-        const playerDeckEl = document.getElementById('playerDeck');
-        if (playerDeckEl) {
-            renderDeckStack(playerDeckEl, gameState.playerDeck.length);
+    // Enable/disable draw button based on deck status
+    const drawBtn = document.querySelector('.draw-btn');
+    if (drawBtn) {
+        const btnText = drawBtn.querySelector('span');
+        if (gameState.playerDeck.length === 0) {
+            // No cards left - disable and change text
+            drawBtn.style.opacity = '0.5';
+            drawBtn.style.pointerEvents = 'none';
+            if (btnText) btnText.textContent = 'Hết bài';
+        } else {
+            // Cards available - enable button
+            drawBtn.style.opacity = '1';
+            drawBtn.style.pointerEvents = 'auto';
+            if (btnText) btnText.textContent = 'Rút bài';
         }
     }
+    
+    // Player must manually draw card by clicking draw button
+    // No auto-draw for player
     
     startTurnTimer();
 }

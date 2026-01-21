@@ -26,6 +26,8 @@ let audioElement = null;
 let isSoundMuted = false;
 let hasUserInteracted = false;
 const menuAuth = new MenuAuth();
+let shareOpen = false;
+let pageOpen = false;
 
 document.addEventListener('DOMContentLoaded', () => {
     const currentUser = menuAuth.getCurrentUser();
@@ -105,15 +107,7 @@ function closeGameMode() {
 function selectMode(mode) {
     sessionStorage.setItem('vt_selected_mode', mode);
     closeGameMode();
-
-    if (mode === 'pvp') {
-        window.location.href = 'arena.html';
-        return;
-    }
-
-    if (mode === 'pve') {
-        console.log('Starting PVE mode...');
-    }
+    window.location.href = 'arena.html';
 }
 
 function showGuide() {
@@ -188,11 +182,71 @@ function changeVolume(value) {
 }
 
 function shareGame() {
-    // TODO: Implement share functionality
+    const popover = document.getElementById('sharePopover');
+    if (!popover) return;
+
+    if (shareOpen) {
+        closeSharePopover();
+        return;
+    }
+
+    popover.classList.remove('hidden');
+    popover.classList.add('show');
+    popover.setAttribute('aria-hidden', 'false');
+    shareOpen = true;
+    setTimeout(() => document.addEventListener('click', outsideClickShare));
+}
+
+function closeSharePopover() {
+    const popover = document.getElementById('sharePopover');
+    if (!popover) return;
+    popover.classList.remove('show');
+    popover.classList.add('hidden');
+    popover.setAttribute('aria-hidden', 'true');
+    shareOpen = false;
+    document.removeEventListener('click', outsideClickShare);
+}
+
+function outsideClickShare(e) {
+    const popover = document.getElementById('sharePopover');
+    const shareBtn = document.querySelector('.share-btn');
+    if (popover && !popover.contains(e.target) && shareBtn && !shareBtn.contains(e.target)) {
+        closeSharePopover();
+    }
 }
 
 function goToPage() {
-    // TODO: Implement page navigation
+    const popover = document.getElementById('pagePopover');
+    if (!popover) return;
+
+    if (pageOpen) {
+        closePagePopover();
+        return;
+    }
+
+    popover.classList.remove('hidden');
+    popover.classList.add('show');
+    popover.setAttribute('aria-hidden', 'false');
+    pageOpen = true;
+    setTimeout(() => document.addEventListener('click', outsideClickPage));
+}
+
+function closePagePopover() {
+    const popover = document.getElementById('pagePopover');
+    if (!popover) return;
+    popover.classList.remove('show');
+    popover.classList.add('hidden');
+    popover.setAttribute('aria-hidden', 'true');
+    pageOpen = false;
+    document.removeEventListener('click', outsideClickPage);
+}
+
+function outsideClickPage(e) {
+    const popover = document.getElementById('pagePopover');
+    const pageBtn = document.querySelector('.page-btn');
+    if (popover && !popover.contains(e.target) && pageBtn && !pageBtn.contains(e.target)) {
+        closePagePopover();
+    }
 }
 
 function logout() {

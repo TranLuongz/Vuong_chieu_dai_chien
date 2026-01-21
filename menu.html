@@ -45,12 +45,28 @@
                     <button class="action-btn settings-btn" onclick="openSettings()">
                         <img src="asset/images/nutcaidat.webp" alt="Settings">
                     </button>
-                    <button class="action-btn share-btn" onclick="shareGame()">
-                        <img src="asset/images/nutchiase.webp" alt="Share">
-                    </button>
-                    <button class="action-btn page-btn" onclick="goToPage()">
-                        <img src="asset/images/nutduongdan.webp" alt="Page">
-                    </button>
+
+                    <div class="share-wrapper">
+                        <button class="action-btn share-btn" onclick="shareGame()">
+                            <img src="asset/images/nutchiase.webp" alt="Share">
+                        </button>
+                        <div id="sharePopover" class="share-popover hidden" aria-hidden="true">
+                            <img src="asset/images/qr.webp" alt="QR chia sẻ">
+                        </div>
+                    </div>
+
+                    <div class="page-wrapper">
+                        <button class="action-btn page-btn" onclick="goToPage()">
+                            <img src="asset/images/nutduongdan.webp" alt="Page">
+                        </button>
+                        <div id="pagePopover" class="page-popover hidden" aria-hidden="true">
+                            <div class="page-popover-content">
+                                <div class="page-popover-title">Tìm hiểu về lịch sử</div>
+                                <a href="https://baotanglichsu.vn/vi/Articles/3098/13934/ngo-quyen-va-chien-thang-bach-djang-nam-938.html" target="_blank" rel="noopener">1. Trận Bạch Đằng - 938</a>
+                                <a href="https://www.qdnd.vn/ho-so-su-kien/trang-bao-xuan-2016/nguyet-san-su-kien-va-nhan-chung-xuan-binh-than-2016/tran-quyet-chien-chien-luoc-ngay-24-tet-nam-mau-ngo-465412" target="_blank" rel="noopener">2. Trận Đông Bộ Đầu - 1258</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -69,7 +85,7 @@
                 <img src="asset/images/button.webp" alt="Đóng hướng dẫn">
                 <span>HƯỚNG DẪN CHƠI</span>
             </button>
-            <div class="guide-content">
+            <!-- <div class="guide-content">
                 <div class="guide-columns">
                     <div class="guide-col">
                         <h3>1. CHUẨN BỊ</h3>
@@ -101,7 +117,7 @@
                         <p>⇒ X là sát thương sẽ trừ vào máu của đối phương.</p>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 

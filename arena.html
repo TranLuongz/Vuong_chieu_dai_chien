@@ -31,20 +31,20 @@
                         <span class="deck-counter"></span>
                     </div>
                     <div id="playerDeck" class="deck-stack"></div>
-                    <!-- <button class="draw-btn" type="button">
-                        <img src="asset/images/rutbai.webp" alt="Rút bài">
+                    <button class="draw-btn" type="button">
+                        <img src="asset/images/rutbai-new.webp" alt="Rút bài">
                         <span>Rút bài</span>
-                    </button> -->
+                    </button>
                 </div>
             </div>
 
             <div class="right-ui">
                 <button class="timer-btn" type="button" aria-label="Thời gian lượt chơi">
-                    <img src="asset/images/thoigian.webp" alt="Thời gian">
+                    <img src="asset/images/thoigian-new.webp" alt="Thời gian">
                     <span class="timer-text">45 s</span>
                 </button>
                 <button class="attack-btn" type="button">
-                    <img src="asset/images/danhngay.webp" alt="Đánh ngay">
+                    <img src="asset/images/danhngay-new.webp" alt="Đánh ngay">
                 </button>
             </div>
 
@@ -69,6 +69,31 @@
                 </div>
             </div>
             <div id="coinLabel" class="coin-label">Đang chọn phe...</div>
+            <!-- PVE Coin Selection Button -->
+            <button id="pveCoinSelectBtn" class="pve-coin-select-btn hidden" onclick="openPVESideSelectionArena()">
+                <img src="asset/images/button.webp" alt="Chọn phe">
+                <span>Chọn Phe</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PVE Side Selection Modal -->
+    <div id="arenaPVESideModal" class="pve-side-modal hidden" aria-live="polite">
+        <div class="pve-side-backdrop"></div>
+        <div class="pve-side-wrapper">
+            <div class="pve-side-selection">
+                <div class="pve-side-title">Chọn Phe Của Bạn</div>
+                <div class="pve-side-buttons">
+                    <button class="pve-side-option viet-option" onclick="selectArenaPVESide('viet')">
+                        <img src="asset/images/xuviet-new.webp" alt="Phe Việt">
+                        <span>Phe Việt</span>
+                    </button>
+                    <button class="pve-side-option dich-option" onclick="selectArenaPVESide('dich')">
+                        <img src="asset/images/xudich-new.webp" alt="Phe Địch">
+                        <span>Phe Địch</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 

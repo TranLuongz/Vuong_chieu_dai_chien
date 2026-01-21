@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    cursor: url('../asset/images/chuot-new.png'), auto;
 }
 
 @font-face {
@@ -13,6 +14,7 @@
     background: #1a1a1a;
     overflow: hidden;
     font-family: Arial, sans-serif;
+    cursor: url('../asset/images/chuot-new.png'), auto;
 }
 
 .login-container {
@@ -146,7 +148,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     color: #ffffff;
-    font-size: 1.2em;
+    font-size: 27px;
     font-weight: bold;
     letter-spacing: 1px;
     text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
@@ -204,7 +206,7 @@
     color: #ffffff;
     margin-bottom: 10px;
     font-weight: 800;
-    font-size: 1.5em;
+    font-size: 27px;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
@@ -252,7 +254,7 @@
     color: #ffffff;
     margin-bottom: 8px;
     font-weight: 800;
-    font-size: 1.5em;
+    font-size: 27px;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
@@ -340,9 +342,9 @@
 }
 
 .btn-submit {
-    padding: 14px 24px;
+    padding: 10px 24px;
     background: url("../asset/images/buttonxacnhan.webp") center / contain no-repeat;
-    font-size: 1.5em;
+    font-size: 27px;
     cursor: pointer;
     transition: all 0.2s ease;
     width: 240px;
@@ -353,7 +355,8 @@
     letter-spacing: 1px;
     text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
     align-self: end;
-    font-family: 'DalekPinpoint', 'Arial', sans-serif;
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
+    
 }
 .btn-submit:hover { transform: translateY(-2px) scale(1.02); }
 .btn-submit:active { transform: translateY(0) scale(0.99); }
@@ -417,19 +420,20 @@
 
 .form-switch {
     text-align: center;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(212, 165, 116, 0.2);
+    font-size: 24px;
+    margin-top: 5px;
+    padding-top: 10px;
+    font-family:'DalekPinpoint', 'Arial', sans-serif;
 }
 
 .form-switch p {
-    color: rgba(255, 255, 255, 0.7);
+    color: #fff;
     font-size: 0.95em;
     margin: 0;
 }
 
 .switch-link {
-    color: #d4a574;
+    color: #ffffff;
     text-decoration: none;
     font-weight: bold;
     transition: all 0.3s;
